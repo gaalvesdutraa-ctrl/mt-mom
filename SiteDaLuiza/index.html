@@ -1,0 +1,165 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luiza ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Luiza ❤️</h1>
+        <p>Aventureira, determinada e inspiração diária.</p>
+    </header>
+
+   <section>
+    <h2>🎵 Músiquinha</h2>
+
+    <button onclick="tocarMusica()">
+        🎵 Tocar Música
+    </button>
+
+ <audio id="musica">
+    <source src="audio/musica.mp3" type="audio/mpeg">
+</audio>
+</section>
+
+    <section>
+        <div class="galeria">
+            <img src="imagens/foto1.png" alt="Foto 1">
+            <img src="imagens/foto2.png" alt="Foto 2">
+            <img src="imagens/foto3.png" alt="Foto 3">
+            <img src="imagens/foto4.png" alt="Foto 4">
+        </div>
+    </section>
+
+    <section>
+        <h2>Quem é Luiza?</h2>
+
+        <p>
+            Essa Luiza é a minha mãezinha, a pessoa mais incrível que eu conheço.
+            Ela é uma mulher forte, corajosa e cheia de amor para dar.
+            Sempre esteve ao meu lado, me apoiando em todas as minhas decisões e me ensinando a ser uma pessoa melhor.
+            Luiza é minha inspiração diária e eu sou eternamente grato por tê-la como mãe.
+        </p>
+    </section>
+
+    <section>
+        <h2>🌎 Aventuras da Luiza</h2>
+
+        <p>
+            Uma das características mais marcantes da Luiza é seu espírito aventureiro.
+            Seja explorando cachoeiras, conhecendo novos lugares ou vivendo novas experiências,
+            ela sempre encontra uma forma de transformar momentos simples em memórias inesquecíveis.
+        </p>
+
+        <p class="frase">
+            "A vida é uma aventura, e Luiza aproveita cada capítulo dela."
+        </p>
+    </section>
+
+    <section>
+        <h2>❤️eu a conheço há:</h2>
+        <p id="contador"></p>
+    </section>
+
+    <section>
+        <h2>💌 Uma mensagem para você</h2>
+
+        <button onclick="tocarAudio()">
+            ▶️ Ouvir minha mensagem
+        </button>
+
+        <audio id="meuAudio">
+            <source src="audio/mensagem.mp3" type="audio/mpeg">
+        </audio>
+    </section>
+
+     <section>
+        <h2>Mensagem para você</h2>
+
+        <p>
+           Mamãe, mesmo que não seja dia das mães, venho usando minha incriveis habilidades de programação para criar essa página para você, porque eu te amo muito e quero que você saiba o quanto é especial para mim. 
+           Você é a melhor mãe do mundo e eu sou muito grato por tudo o que você fez e faz por mim. Espero que essa página te faça sorrir e te lembre de como você é amada. Te amo, mamãe!
+           eu quero ter um futuro incrível, mas meus motivos não são fama dinheiro ou algo assim, eu quero ter muito dinheiro apenas para poder viver o resto da minha vida ao seu lado, e poder te dar tudo oque quiser.
+           saíba que se eu tiver a oportnidade de realizar meus sonhos, tudo foi por você e graças a você, a tirolesa, as cachoeiras, e todas as aventuras marcam minha vida com a senhora, saiba que eu desejo tudo de bom
+           para você, e que eu te amo muito, e que eu quero passar o resto da minha vida ao seu lado, e que eu quero te dar tudo oque você quiser, e que eu quero te fazer feliz, e que eu quero te ver sorrir todos os 
+           dias da minha vida, e que eu quero ser a pessoa mais feliz do mundo por ter uma mãe tão incrível como você.
+           
+        </p>
+    </section>
+
+```html
+<script>
+const nascimento = new Date("2012-12-06T09:30:00");
+
+function atualizarContador() {
+    const agora = new Date();
+
+    let anos = agora.getFullYear() - nascimento.getFullYear();
+    let meses = agora.getMonth() - nascimento.getMonth();
+    let dias = agora.getDate() - nascimento.getDate();
+
+    if (dias < 0) {
+        meses--;
+
+        const ultimoMes = new Date(
+            agora.getFullYear(),
+            agora.getMonth(),
+            0
+        );
+
+        dias += ultimoMes.getDate();
+    }
+
+    if (meses < 0) {
+        anos--;
+        meses += 12;
+    }
+
+    const diferenca = agora - nascimento;
+
+    const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
+    const minutos = Math.floor((diferenca / (1000 * 60)) % 60);
+    const segundos = Math.floor((diferenca / 1000) % 60);
+
+    document.getElementById("contador").innerHTML =
+        `${anos} anos, ${meses} meses, ${dias} dias, ${horas} horas, ${minutos} minutos e ${segundos} segundos`;
+}
+
+setInterval(atualizarContador, 1000);
+atualizarContador();
+
+function tocarMusica() {
+    const musica = document.getElementById("musica");
+
+    if (musica.paused) {
+        musica.play();
+    } else {
+        musica.pause();
+    }
+}
+
+function tocarAudio() {
+    const musica = document.getElementById("musica");
+    const mensagem = document.getElementById("meuAudio");
+
+    musica.pause();
+
+    mensagem.currentTime = 0;
+    mensagem.play();
+}
+
+document.getElementById("meuAudio").addEventListener("ended", function () {
+    document.getElementById("musica").play();
+});
+</script>
+```
+
+    </script>
+
+</body>
+</html>
+```

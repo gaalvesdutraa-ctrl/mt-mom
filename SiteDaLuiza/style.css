@@ -1,0 +1,97 @@
+```css id="cssnovo"
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+}
+
+header{
+    background:#ee5ea8;
+    color:white;
+    text-align:center;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+header h1{
+    font-size:4rem;
+    margin-bottom:10px;
+}
+
+header p{
+    font-size:1.3rem;
+}
+
+section{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    margin:30px auto;
+    max-width:900px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#ee5ea8;
+    text-align:center;
+}
+
+.galeria{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.galeria img{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:20px;
+    transition:0.3s;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.galeria img:hover{
+    transform:scale(1.08);
+}
+
+button{
+    background:#ee5ea8;
+    color:white;
+    border:none;
+    padding:15px 25px;
+    border-radius:15px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+    display:block;
+    margin:auto;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#contador{
+    font-size:1.4rem;
+    font-weight:bold;
+    color:#ee5ea8;
+    text-align:center;
+}
+
+.frase{
+    font-style:italic;
+    text-align:center;
+    font-size:1.2rem;
+    color:#666;
+}
+
+audio{
+    display:none;
+}
+```
